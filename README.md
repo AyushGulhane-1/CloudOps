@@ -199,7 +199,6 @@ The application provides REST APIs for managing projects, deployments, and incid
 
 Screenshots of the running application are provided below.
 
-## Application Screenshots
 
 ### Homepage
 ![Homepage](screenshots/01-homepage.png)
