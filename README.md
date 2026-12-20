@@ -199,21 +199,28 @@ The application provides REST APIs for managing projects, deployments, and incid
 
 Screenshots of the running application are provided below.
 
+## Application Screenshots
+
 ### Homepage
-![CloudOps Homepage](screenshots/01-homepage.png)
+![Homepage](screenshots/01-homepage.png)
+
+### Homepage – Additional View
+![Homepage](screenshots/02-homepage.png)
 
 ### Dashboard
-![CloudOps Dashboard](screenshots/02-dashboard.png)
+![Dashboard](screenshots/03-dashboard.png)
 
-### Project Management
-![CloudOps Projects](screenshots/03-projects.png)
+### Dashboard – Additional View
+![Dashboard](screenshots/04-dashboard.png)
 
-### Deployment Management
-![CloudOps Deployments](screenshots/04-deployments.png)
+### Projects
+![Projects](screenshots/05-projects.png)
 
-### Incident Management
-![CloudOps Incidents](screenshots/05-incidents.png)
+### Deployments
+![Deployments](screenshots/06-deployments.png)
 
+### Incidents
+![Incidents](screenshots/07-incidents.png)
 ---
 
 ## Testing and Verification
