@@ -3,8 +3,7 @@ import {
   Pie,
   Cell,
   Tooltip,
-  ResponsiveContainer,
-  Legend
+  ResponsiveContainer
 } from "recharts";
 import { useEffect, useState } from "react";
 import {
@@ -326,85 +325,142 @@ if (!showDashboard) {
                   <section className="panel analytics-panel">
                     <h3>Deployment Success Rate</h3>
 
-                    <div className="chart-container">
-                      {deployments.length === 0 ? (
-                        <p className="empty">No deployment data available.</p>
-                      ) : (
-                        <ResponsiveContainer width="100%" height={230}>
-                          <PieChart>
-                            <Pie
-                              data={deploymentChartData}
-                              dataKey="value"
-                              nameKey="name"
-                              innerRadius={60}
-                              outerRadius={85}
-                              paddingAngle={4}
-                            >
-                              {deploymentChartData.map((entry) => (
-                                <Cell
-                                  key={entry.name}
-                                  fill={
-                                    entry.name === "Successful"
-                                      ? "#22c55e"
-                                      : entry.name === "Failed"
-                                      ? "#ef4444"
-                                      : "#94a3b8"
-                                  }
-                                />
-                              ))}
-                            </Pie>
-                            <Tooltip />
-                            <Legend />
-                          </PieChart>
-                        </ResponsiveContainer>
-                      )}
-                    </div>
+                    {deployments.length === 0 ? (
+                      <p className="empty">No deployment data available.</p>
+                    ) : (
+                      <>
+                        <div className="donut-wrapper">
+                          <ResponsiveContainer width="100%" height={210}>
+                            <PieChart>
+                              <Pie
+                                data={deploymentChartData}
+                                dataKey="value"
+                                nameKey="name"
+                                innerRadius={65}
+                                outerRadius={90}
+                                paddingAngle={deploymentChartData.length > 1 ? 3 : 0}
+                                stroke="none"
+                              >
+                                {deploymentChartData.map((entry) => (
+                                  <Cell
+                                    key={entry.name}
+                                    fill={
+                                      entry.name === "Successful"
+                                        ? "#22c55e"
+                                        : entry.name === "Failed"
+                                        ? "#ef4444"
+                                        : "#94a3b8"
+                                    }
+                                  />
+                                ))}
+                              </Pie>
+                              <Tooltip />
+                            </PieChart>
+                          </ResponsiveContainer>
 
-                    <div className="chart-summary">
-                      <strong>{successRate}%</strong>
-                      <span>Deployment success rate</span>
-                    </div>
+                          <div className="donut-center">
+                            <strong>{successRate}%</strong>
+                            <span>Success rate</span>
+                          </div>
+                        </div>
+
+                        <div className="custom-legend">
+                          {deploymentChartData.map((entry) => (
+                            <div className="legend-row" key={entry.name}>
+                              <span className="legend-label">
+                                <i
+                                  className="legend-dot"
+                                  style={{
+                                    background:
+                                      entry.name === "Successful"
+                                        ? "#22c55e"
+                                        : entry.name === "Failed"
+                                        ? "#ef4444"
+                                        : "#94a3b8"
+                                  }}
+                                />
+                                {entry.name}
+                              </span>
+
+                              <strong>{entry.value}</strong>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
                   </section>
 
                   {/* Incident Severity */}
                   <section className="panel analytics-panel">
                     <h3>Incident Severity Breakdown</h3>
 
-                    <div className="chart-container">
-                      {incidents.length === 0 ? (
-                        <p className="empty">No incident data available.</p>
-                      ) : (
-                        <ResponsiveContainer width="100%" height={230}>
-                          <PieChart>
-                            <Pie
-                              data={incidentSeverityData}
-                              dataKey="value"
-                              nameKey="name"
-                              innerRadius={60}
-                              outerRadius={85}
-                              paddingAngle={4}
-                            >
-                              {incidentSeverityData.map((entry) => (
-                                <Cell
-                                  key={entry.name}
-                                  fill={
-                                    entry.name === "Critical"
-                                      ? "#ef4444"
-                                      : entry.name === "High"
-                                      ? "#f97316"
-                                      : entry.name === "Medium"
-                                      ? "#eab308"
-                                      : "#22c55e"
-                                  }
+                    {incidents.length === 0 ? (
+                      <p className="empty">No incident data available.</p>
+                    ) : (
+                      <>
+                        <div className="donut-wrapper">
+                          <ResponsiveContainer width="100%" height={210}>
+                            <PieChart>
+                              <Pie
+                                data={incidentSeverityData}
+                                dataKey="value"
+                                nameKey="name"
+                                innerRadius={65}
+                                outerRadius={90}
+                                paddingAngle={incidentSeverityData.length > 1 ? 3 : 0}
+                                stroke="none"
+                              >
+                                {incidentSeverityData.map((entry) => (
+                                  <Cell
+                                    key={entry.name}
+                                    fill={
+                                      entry.name === "Critical"
+                                        ? "#ef4444"
+                                        : entry.name === "High"
+                                        ? "#f97316"
+                                        : entry.name === "Medium"
+                                        ? "#eab308"
+                                        : "#22c55e"
+                                    }
+                                  />
+                                ))}
+                              </Pie>
+                              <Tooltip />
+                            </PieChart>
+                          </ResponsiveContainer>
+
+                          <div className="donut-center">
+                            <strong>{incidents.length}</strong>
+                            <span>Total incidents</span>
+                          </div>
+                        </div>
+
+                        <div className="custom-legend">
+                          {incidentSeverityData.map((entry) => (
+                            <div className="legend-row" key={entry.name}>
+                              <span className="legend-label">
+                                <i
+                                  className="legend-dot"
+                                  style={{
+                                    background:
+                                      entry.name === "Critical"
+                                        ? "#ef4444"
+                                        : entry.name === "High"
+                                        ? "#f97316"
+                                        : entry.name === "Medium"
+                                        ? "#eab308"
+                                        : "#22c55e"
+                                  }}
                                 />
-                              ))}
-                            </Pie>
-                            <Tooltip />
-                            <Legend />
-                          </PieChart>
-                        </ResponsiveContainer>
-                      )}
-                    </div>
+                                {entry.name}
+                              </span>
+
+                              <strong>{entry.value}</strong>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
                   </section>
 
                   {/* Recent Deployments */}
@@ -424,9 +480,11 @@ if (!showDashboard) {
                             <strong>
                               {deployment.projectId?.name || "Unknown Project"}
                             </strong>
+
                             <span>
                               {deployment.version} · {deployment.environment}
                             </span>
+
                             <span>
                               {deployment.status} ·{" "}
                               {deployment.createdAt
@@ -440,6 +498,7 @@ if (!showDashboard) {
                   </section>
 
                 </div>
+
                 <div className="content-grid">
                   <section className="panel">
                     <h3>Recent Projects</h3>
